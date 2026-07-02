@@ -1,0 +1,124 @@
+<div class="container-fluid">
+  <h3 class="mb-4">👕 Garde-robe</h3>
+
+  <!-- Stats -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card text-center border-primary">
+        <div class="card-body">
+          <h5 class="text-primary">{{ vetements.length }}</h5>
+          <small>Total vêtements</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center border-success">
+        <div class="card-body">
+          <h5 class="text-success">{{ getNbDisponibles() }}</h5>
+          <small>Disponibles</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center border-warning">
+        <div class="card-body">
+          <h5 class="text-warning">{{ getTenueDuJour().length }}</h5>
+          <small>Tenue du jour</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tenue du jour -->
+  <div class="card shadow-sm mb-4 border-warning" *ngIf="getTenueDuJour().length > 0">
+    <div class="card-header bg-warning text-dark">👗 Tenue du jour</div>
+    <div class="card-body d-flex flex-wrap gap-2">
+      <span *ngFor="let v of getTenueDuJour()" class="badge bg-warning text-dark fs-6 p-2">
+        {{ v.nom }} ({{ v.couleur }})
+      </span>
+    </div>
+  </div>
+
+  <!-- Filtre -->
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <select class="form-select" [(ngModel)]="typeFiltre" (change)="filtrer()">
+        <option value="">Tous les types</option>
+        <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Tableau -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-primary">
+          <tr>
+            <th>Vêtement</th>
+            <th>Type</th>
+            <th>Couleur</th>
+            <th>Disponible</th>
+            <th>Tenue du jour</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of vetementsFiltres">
+            <td><strong>{{ v.nom }}</strong></td>
+            <td><span class="badge bg-secondary">{{ v.type }}</span></td>
+            <td>{{ v.couleur }}</td>
+            <td>
+              <span [class]="v.disponible ? 'badge bg-success' : 'badge bg-danger'">
+                {{ v.disponible ? '✅ Disponible' : '❌ Indisponible' }}
+              </span>
+            </td>
+            <td>
+              <span *ngIf="v.tenueDuJour" class="badge bg-warning text-dark">👗 Sélectionné</span>
+              <span *ngIf="!v.tenueDuJour" class="text-muted">—</span>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-outline-warning me-1" (click)="toggleTenueDuJour(v)"
+                [disabled]="!v.disponible">
+                {{ v.tenueDuJour ? '❌ Retirer' : '👗 Tenue' }}
+              </button>
+              <button class="btn btn-sm btn-outline-secondary me-1" (click)="toggleDisponible(v)">
+                {{ v.disponible ? 'Indispo' : 'Dispo' }}
+              </button>
+              <button class="btn btn-sm btn-outline-danger" (click)="supprimer(v.id)">🗑️</button>
+            </td>
+          </tr>
+          <tr *ngIf="vetementsFiltres.length === 0">
+            <td colspan="6" class="text-center text-muted">Aucun vêtement trouvé</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">➕ Ajouter un vêtement</div>
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Nom du vêtement" [(ngModel)]="nouveauVetement.nom">
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="nouveauVetement.type">
+            <option value="">Choisir type</option>
+            <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Couleur" [(ngModel)]="nouveauVetement.couleur">
+        </div>
+        <div class="col-md-2 d-flex align-items-center gap-2">
+          <input type="checkbox" class="form-check-input" [(ngModel)]="nouveauVetement.disponible" id="dispoCheck">
+          <label class="form-check-label" for="dispoCheck">Disponible</label>
+        </div>
+      </div>
+      <button class="btn btn-primary mt-3" (click)="ajouter()">Ajouter</button>
+    </div>
+  </div>
+</div>

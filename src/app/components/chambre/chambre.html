@@ -1,0 +1,57 @@
+<div class="container-fluid">
+  <h3 class="mb-4">🛏️ Rangement de la chambre</h3>
+
+  <!-- Recherche -->
+  <div class="input-group mb-4">
+    <span class="input-group-text">🔍</span>
+    <input type="text" class="form-control" placeholder="Rechercher un objet..."
+           [(ngModel)]="recherche" (input)="filtrer()">
+  </div>
+<!-- Stats -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div class="card text-center border-primary">
+        <div class="card-body">
+          <h5 class="text-primary">{{ objets.length }}</h5>
+          <small>Total objets</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center border-success">
+        <div class="card-body">
+          <h5 class="text-success">{{ getNbRanges() }}</h5>
+          <small>Rangés</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center border-warning">
+        <div class="card-body">
+          <h5 class="text-warning">{{ getNbNonRanges() }}</h5>
+          <small>Non rangés</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulaire ajout -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">➕ Ajouter un objet</div>
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-4">
+          <input type="text" class="form-control" placeholder="Nom de l'objet" [(ngModel)]="nouvelObjet.nom">
+        </div>
+        <div class="col-md-4">
+          <input type="text" class="form-control" placeholder="Emplacement (bureau, tiroir...)" [(ngModel)]="nouvelObjet.emplacement">
+        </div>
+        <div class="col-md-4 d-flex align-items-center gap-2">
+          <input type="checkbox" class="form-check-input" [(ngModel)]="nouvelObjet.range" id="rangeCheck">
+          <label class="form-check-label" for="rangeCheck">Déjà rangé</label>
+        </div>
+      </div>
+      <button class="btn btn-primary mt-3" (click)="ajouter()">Ajouter</button>
+    </div>
+  </div>
+</div>

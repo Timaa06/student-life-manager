@@ -1,0 +1,160 @@
+<div class="container-fluid">
+
+  <!-- Accueil personnalisé -->
+  <div class="card shadow-sm border-0 mb-4 p-3" style="background: linear-gradient(135deg, #0d6efd, #6610f2);">
+    <div class="card-body text-white">
+
+      <div *ngIf="!nomConfirme">
+        <h4 class="mb-3">👋 Bienvenue sur Student Life Manager !</h4>
+        <p class="mb-3">Comment tu t'appelles ?</p>
+        <div class="d-flex gap-2">
+          <input type="text" class="form-control w-auto" placeholder="Ton prénom..."
+                 [(ngModel)]="nomSaisi" (keyup.enter)="confirmerNom()">
+          <button class="btn btn-light text-primary fw-bold" (click)="confirmerNom()">
+            Valider
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="nomConfirme" class="d-flex justify-content-between align-items-center">
+        <div>
+          <h4 class="mb-1">{{ getHeure() }}, {{ nom }} 👋</h4>
+          <small class="opacity-75">Voici un résumé de ta journée</small>
+        </div>
+        <button class="btn btn-outline-light btn-sm" (click)="changerNom()">✏️ Changer</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Chambre -->
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100 border-0">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <span class="fs-2 me-3">🛏️</span>
+            <div>
+              <h6 class="mb-0 fw-bold">Chambre</h6>
+              <small class="text-muted">Rangement</small>
+            </div>
+          </div>
+          <p class="mb-1">Total objets : <strong>{{ nbObjets }}</strong></p>
+          <p class="mb-3">
+            Non rangés :
+            <span [class]="nbObjetsNonRanges > 0 ? 'badge bg-warning text-dark' : 'badge bg-success'">
+              {{ nbObjetsNonRanges }}
+            </span>
+          </p>
+          <a routerLink="/chambre" class="btn btn-sm btn-outline-primary">Voir →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dépenses -->
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100 border-0">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <span class="fs-2 me-3">💰</span>
+            <div>
+              <h6 class="mb-0 fw-bold">Dépenses</h6>
+              <small class="text-muted">Ce mois</small>
+            </div>
+          </div>
+          <p class="mb-3">
+            Total : <strong class="text-danger">{{ totalDepensesMois | number:'1.2-2' }} €</strong>
+          </p>
+          <a routerLink="/depenses" class="btn btn-sm btn-outline-primary">Voir →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Courses -->
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100 border-0">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <span class="fs-2 me-3">🛒</span>
+            <div>
+              <h6 class="mb-0 fw-bold">Courses</h6>
+              <small class="text-muted">Liste d'achats</small>
+            </div>
+          </div>
+          <p class="mb-3">
+            Restants :
+            <span [class]="nbCoursesRestantes > 0 ? 'badge bg-warning text-dark' : 'badge bg-success'">
+              {{ nbCoursesRestantes }}
+            </span>
+          </p>
+          <a routerLink="/courses" class="btn btn-sm btn-outline-primary">Voir →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Garde-robe -->
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100 border-0">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <span class="fs-2 me-3">👕</span>
+            <div>
+              <h6 class="mb-0 fw-bold">Garde-robe</h6>
+              <small class="text-muted">Vêtements</small>
+            </div>
+          </div>
+          <p class="mb-3">
+            Disponibles : <span class="badge bg-success">{{ nbVetementsDisponibles }}</span>
+          </p>
+          <a routerLink="/garde-robe" class="btn btn-sm btn-outline-primary">Voir →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ménage -->
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100 border-0">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <span class="fs-2 me-3">🧹</span>
+            <div>
+              <h6 class="mb-0 fw-bold">Ménage</h6>
+              <small class="text-muted">Tâches</small>
+            </div>
+          </div>
+          <p class="mb-3">
+            En attente :
+            <span [class]="nbTachesEnAttente > 0 ? 'badge bg-warning text-dark' : 'badge bg-success'">
+              {{ nbTachesEnAttente }}
+            </span>
+          </p>
+          <a routerLink="/menage" class="btn btn-sm btn-outline-primary">Voir →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Réfrigérateur -->
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100 border-0">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <span class="fs-2 me-3">🧊</span>
+            <div>
+              <h6 class="mb-0 fw-bold">Réfrigérateur</h6>
+              <small class="text-muted">Aliments</small>
+            </div>
+          </div>
+          <p class="mb-3">
+            Expirent bientôt :
+            <span [class]="nbAlimentsExpiresBientot > 0 ? 'badge bg-danger' : 'badge bg-success'">
+              {{ nbAlimentsExpiresBientot }}
+            </span>
+          </p>
+          <a routerLink="/refrigerateur" class="btn btn-sm btn-outline-primary">Voir →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
